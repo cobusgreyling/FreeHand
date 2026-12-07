@@ -7,7 +7,7 @@ Harbor is not a dependency of Freehand; install it next to Freehand in the envir
 (it needs Python 3.12 or later):
 
 ```bash
-pip install git+https://github.com/microsoft/FreeHand harbor
+pip install git+https://github.com/cobusgreyling/FreeHand harbor
 harbor run -p tasks/<task> -a freehand.integrations.harbor:FreehandAgent -m gpt-6-astra \
   --ak reasoning_effort=high --ak api_base=http://<proxy>/v1
 ```
