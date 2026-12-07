@@ -5,8 +5,10 @@ body:
   - type: markdown
     attributes:
       value: |
+        Thanks for the report — clear repros help a lot.
         Security problems are not reported here. See SECURITY.md.
         Remove API keys, tokens and private file contents from anything you paste.
+        Core upstream bugs can also be filed on microsoft/FreeHand.
   - type: textarea
     id: what
     attributes:

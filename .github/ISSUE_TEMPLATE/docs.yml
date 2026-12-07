@@ -1,0 +1,35 @@
+name: Docs or examples
+description: Improve the README, guides, recipes, demo, or examples — contributors welcome
+labels: [documentation]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping make this fork easier to use. Docs, recipes, demo pages, and examples are
+        especially welcome here. For core harness behaviour that also affects upstream, consider filing
+        on [microsoft/FreeHand](https://github.com/microsoft/FreeHand) as well.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - README / architecture
+        - Getting started / recipes
+        - Ink demo (demo/)
+        - examples/ configs or prompts
+        - Issue or PR templates
+        - Other docs
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What should change?
+      description: What is confusing or missing today, and what would “done” look like?
+    validations:
+      required: true
+  - type: textarea
+    id: links
+    attributes:
+      label: Related links
+      description: Optional — pages, screenshots, or upstream issues.

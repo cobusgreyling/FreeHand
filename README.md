@@ -27,13 +27,52 @@ Against Codex, Claude Code, Gemini CLI, OpenCode, Pi and DeepSeek Harness — on
 
 **Use it with a frontier model.** With weaker models, traditional harnesses still win ([when to use](docs/when-to-use.md)).
 
-[Getting started](docs/getting-started.md) · [Recipes](docs/recipes.md) · [Examples](examples/) · [Usage](docs/usage.md) · [Paper](https://arxiv.org/abs/2612.02442) · [Upstream](https://github.com/microsoft/FreeHand) · [Fork notes](FORK.md)
+[Five-minute quickstart](#five-minute-quickstart) · [Live ink demo](https://cobusgreyling.github.io/FreeHand/) · [Architecture](docs/architecture.md) · [Getting started](docs/getting-started.md) · [Recipes](docs/recipes.md) · [Examples](examples/) · [Usage](docs/usage.md) · [Paper](https://arxiv.org/abs/2612.02442) · [Upstream](https://github.com/microsoft/FreeHand) · [Fork notes](FORK.md)
 
 > Alpha. **Freehand has no sandbox:** the model's commands run with your permissions and nothing asks first. Use a container or VM for code you do not trust ([how](docs/container.md)), and read the [security model](docs/security.md).
 
 <p align="center">
   <img src="docs/assets/readme-header-benchmarks.png" alt="Freehand versus first-party harnesses, OpenCode, Pi and DeepSeek Harness, averaged over five benchmarks with GPT-6-astra and Claude Opus 5.5: best mean score (63.2%), lowest mean cost per task ($3.23) and fastest mean normalized time per task (31.7 minutes).">
 </p>
+
+## Five-minute quickstart
+
+```bash
+curl -LsSf https://raw.githubusercontent.com/cobusgreyling/FreeHand/main/install.sh | sh
+freehand login          # or: freehand login openai | anthropic
+freehand check
+cd your/project && freehand
+```
+
+Headless one-shot: `freehand -p "fix the failing test"`.  
+Browser demo of the brand ink stroke (no clone): [cobusgreyling.github.io/FreeHand](https://cobusgreyling.github.io/FreeHand/).  
+Deeper path: [docs/getting-started.md](docs/getting-started.md).
+
+## Architecture
+
+Freehand is a **tiny model loop** inside a **complete human shell**:
+
+```mermaid
+flowchart LR
+  Task[User task] --> Loop[Runtime loop]
+  Loop --> Model[Frontier model]
+  Model -->|one tool| Bash[bash]
+  Bash --> Transcript[Editable transcript]
+  Transcript --> Model
+  Loop -.-> Meter[Meter: context · tokens · cost · time]
+```
+
+```mermaid
+flowchart TB
+  CLI[CLI / TUI] --> RT[runtime/agent.py]
+  Web[freehand web] --> RT
+  Desktop[desktop] --> Web
+  RT --> Prompt[prompt.md ~200 words]
+  RT --> Bash[bash]
+  Web --> Ink[pen.js + ink.js brand stroke]
+```
+
+Full diagrams and trust boundary: [docs/architecture.md](docs/architecture.md).
 
 ## Why this fork
 
@@ -45,6 +84,7 @@ Upstream Freehand proves the research idea. This fork makes the idea **usable on
 | Know when *not* to use Freehand | [docs/when-to-use.md](docs/when-to-use.md) |
 | Headless / CI / gateway / container loops | [docs/recipes.md](docs/recipes.md) |
 | Copy-paste configs, prompts, AGENTS, skills | [examples/](examples/) |
+| Live ink demo without cloning | [demo/](demo/) · [GitHub Pages](https://cobusgreyling.github.io/FreeHand/) |
 | How this fork relates to Microsoft | [FORK.md](FORK.md) |
 
 The runtime prompt and tool surface stay aligned with upstream so you can keep merging research fixes without inventing a second harness.
@@ -81,7 +121,7 @@ pip install freehand-ai
 
 PyPI publishes Microsoft’s `freehand-ai` releases. Use git install from **this** repo when you want the fork docs, examples, and install defaults.
 
-## Quick start
+## Quick start (more commands)
 
 ```bash
 freehand login            # ChatGPT Plus/Pro; or: freehand login openai | anthropic
@@ -93,9 +133,8 @@ freehand -p "fix the failing test"   # headless: activity on stderr, summary on 
 freehand web              # same sessions in a browser
 ```
 
-Five-minute path + checklist: [docs/getting-started.md](docs/getting-started.md).  
 Every command and key: [docs/usage.md](docs/usage.md) · [docs/config.md](docs/config.md).  
-Runnable helpers: [examples/scripts/](examples/scripts/).
+Runnable helpers: [examples/scripts/](examples/scripts/). Ink wrappers: `src/freehand/web/ink.js`.
 
 ### Desktop app (beta)
 

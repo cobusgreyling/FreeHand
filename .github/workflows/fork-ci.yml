@@ -1,0 +1,47 @@
+# Lean CI for this fork: runs on every push and pull request.
+# Complements the full upstream CI workflow without requiring secrets.
+name: Fork CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fork-ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  fork-quality:
+    name: Fork quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+      - run: uv sync --locked --extra dev --python 3.10
+      - name: Lint Python touched by the fork workflow
+        run: uv run --no-sync pyflakes src tests .github/scripts
+      - name: Check JS syntax including ink + demo
+        run: |
+          for file in desktop/*.js src/freehand/web/*.js demo/*.js; do
+            [ -f "$file" ] || continue
+            node --check "$file"
+          done
+      - name: Demo assets stay in sync with web/
+        run: |
+          cmp -s src/freehand/web/pen.js demo/pen.js
+          cmp -s src/freehand/web/ink.js demo/ink.js
+      - name: Ink wrapper unit tests
+        run: node tests/test_ink_api.js
+      - name: Packaging + fork-facing pytest
+        run: >-
+          uv run --no-sync pytest -q
+          tests/test_packaging.py
+          tests/test_ink_wrappers.py
+          tests/test_brand_assets.py
