@@ -5,6 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
+        Ideas are welcome — especially docs, examples, demo, and human-facing UX on this fork.
         Freehand keeps the model-facing side minimal. Features that decide something for the model (plan mode, todo
         tools, sub-agents, automatic compaction, approval prompts) are out of scope. See CONTRIBUTING.md.
   - type: textarea
