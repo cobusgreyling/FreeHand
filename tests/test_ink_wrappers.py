@@ -21,8 +21,10 @@ def test_demo_vendors_match_web_sources():
     assert (ROOT / "demo" / "pen.js").read_bytes() == (ROOT / "src/freehand/web/pen.js").read_bytes()
     assert (ROOT / "demo" / "ink.js").read_bytes() == (ROOT / "src/freehand/web/ink.js").read_bytes()
     assert (ROOT / "demo" / "index.html").is_file()
-    assert (ROOT / "demo" / "app.js").is_file()
+    assert (ROOT / "demo" / "showcase.js").is_file()
+    assert (ROOT / "demo" / "showcase.css").is_file()
     assert (ROOT / "demo" / "mark.svg").is_file()
+    assert not (ROOT / "demo" / "app.js").exists()
 
 
 def test_node_ink_api_suite_passes():
