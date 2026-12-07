@@ -23,7 +23,7 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/*
 
 # Built from the source on GitHub; --build-arg FREEHAND_SPEC=<path or URL> picks another
-ARG FREEHAND_SPEC=git+https://github.com/microsoft/FreeHand
+ARG FREEHAND_SPEC=git+https://github.com/cobusgreyling/FreeHand
 RUN pip install --no-cache-dir "$FREEHAND_SPEC"
 
 # Freehand's own home (sign-in, sessions, settings) lives in a volume, not in your home directory.

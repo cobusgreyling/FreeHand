@@ -1,0 +1,7 @@
+{
+  "provider": "openai-responses",
+  "model": "gpt-6-astra",
+  "reasoning_effort": "high",
+  "auth": "auto",
+  "bash_timeout_s": 180
+}
