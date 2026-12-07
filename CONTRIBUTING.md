@@ -1,6 +1,22 @@
 # Contributing
 
-This project welcomes contributions and suggestions. Most contributions require you to agree to a Contributor License
+## Contributing to this fork
+
+This repository is a fork of [microsoft/FreeHand](https://github.com/microsoft/FreeHand) maintained at
+[cobusgreyling/FreeHand](https://github.com/cobusgreyling/FreeHand). See [FORK.md](FORK.md) for scope.
+
+**Best-fit PRs here:** docs, examples, recipes, install/DX, and human-facing improvements that do not change what the
+model sees. Record fork-only notes in [FORK_CHANGELOG.md](FORK_CHANGELOG.md) rather than rewriting upstream
+`CHANGELOG.md` when possible.
+
+**Send upstream instead:** runtime/prompt/tool-surface changes, desktop release packaging, and research harness fixes
+that belong in Microsoft’s tree. Link related issues both ways when useful.
+
+The design rule still applies here: **minimal for the model, complete for the human.**
+
+## Contributing upstream (Microsoft FreeHand)
+
+When contributing to Microsoft’s repository, most contributions require you to agree to a Contributor License
 Agreement (CLA) declaring that you have the right to, and actually do, grant us the rights to use your contribution.
 For details, visit https://cla.opensource.microsoft.com.
 
