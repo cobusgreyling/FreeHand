@@ -3,7 +3,7 @@
   "productName": "Freehand",
   "version": "0.1.3",
   "description": "A local-first AI workbench with a bundled Freehand CLI.",
-  "homepage": "https://github.com/cobusgreyling/FreeHand",
+  "homepage": "https://github.com/microsoft/FreeHand",
   "license": "MIT",
   "private": true,
   "main": "main.js",
